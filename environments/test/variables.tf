@@ -7,7 +7,7 @@
 # ------------------------------------------------------------
 
 variable "cloudflare_zone_id" {
-  description = "Cloudflare Zone ID for starbucks.com"
+  description = "Cloudflare Zone ID for ranequ.com"
   type        = string
   # Get this from Cloudflare Dashboard -> Overview -> Zone ID
 }

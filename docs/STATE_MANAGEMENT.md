@@ -39,7 +39,7 @@ terraform {
     organization = "your-org-name"
     
     workspaces {
-      name = "starbucks-cdn-test"
+      name = "ranequ-cdn-test"
     }
   }
 }
@@ -73,7 +73,7 @@ terraform {
 # In environments/*/main.tf
 terraform {
   backend "s3" {
-    bucket         = "starbucks-terraform-state"
+    bucket         = "ranequ-terraform-state"
     key            = "cloudflare-cdn/test/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
@@ -86,13 +86,13 @@ terraform {
 
 1. **S3 Bucket** (stores state files)
    ```bash
-   aws s3 mb s3://starbucks-terraform-state --region us-east-1
+   aws s3 mb s3://ranequ-terraform-state --region us-east-1
    ```
 
 2. **Bucket Versioning** (recover from mistakes)
    ```bash
    aws s3api put-bucket-versioning \
-     --bucket starbucks-terraform-state \
+     --bucket ranequ-terraform-state \
      --versioning-configuration Status=Enabled
    ```
 
@@ -124,7 +124,7 @@ terraform {
 terraform {
   backend "azurerm" {
     resource_group_name  = "terraform-state-rg"
-    storage_account_name = "starbuckstfstate"
+    storage_account_name = "ranequtfstate"
     container_name       = "tfstate"
     key                  = "cloudflare-cdn/test/terraform.tfstate"
   }
@@ -152,7 +152,7 @@ terraform {
 ```hcl
 terraform {
   backend "gcs" {
-    bucket = "starbucks-terraform-state"
+    bucket = "ranequ-terraform-state"
     prefix = "cloudflare-cdn/test"
   }
 }
@@ -197,7 +197,7 @@ For this project, we use **AWS S3** by default because:
 
 **File locations in S3:**
 ```
-s3://starbucks-terraform-state/
+s3://ranequ-terraform-state/
 ├── cloudflare-cdn/
 │   ├── test/terraform.tfstate
 │   ├── cert/terraform.tfstate
@@ -357,7 +357,7 @@ Our workflows handle state automatically:
    ```hcl
    terraform {
      backend "s3" {
-       bucket = "starbucks-terraform-state"
+       bucket = "ranequ-terraform-state"
        key    = "cloudflare-cdn/test/terraform.tfstate"
        region = "us-east-1"
        encrypt = true
@@ -375,7 +375,7 @@ Our workflows handle state automatically:
 
 5. Verify:
    ```powershell
-   aws s3 ls s3://starbucks-terraform-state/cloudflare-cdn/test/
+   aws s3 ls s3://ranequ-terraform-state/cloudflare-cdn/test/
    ```
 
 ---
@@ -390,12 +390,12 @@ Our workflows handle state automatically:
 ```powershell
 # List versions
 aws s3api list-object-versions \
-  --bucket starbucks-terraform-state \
+  --bucket ranequ-terraform-state \
   --prefix cloudflare-cdn/test/terraform.tfstate
 
 # Restore specific version
 aws s3api get-object \
-  --bucket starbucks-terraform-state \
+  --bucket ranequ-terraform-state \
   --key cloudflare-cdn/test/terraform.tfstate \
   --version-id <version-id> \
   terraform.tfstate.backup

@@ -48,7 +48,7 @@ jobs:
     # Require manual approval for production
     environment:
       name: production
-      url: https://prod.cdn.starbucks.com
+      url: https://prod.cdn.ranequ.com
     
     defaults:
       run:

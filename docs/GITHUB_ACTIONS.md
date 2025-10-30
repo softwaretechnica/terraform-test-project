@@ -55,7 +55,7 @@ Secrets store sensitive values that workflows need.
 
 **Zone ID:**
 1. Log in to https://dash.cloudflare.com
-2. Click on your domain (starbucks.com)
+2. Click on your domain (ranequ.com)
 3. Scroll down on the Overview page
 4. Copy **Zone ID** from the API section (right side)
 
@@ -67,7 +67,7 @@ Secrets store sensitive values that workflows need.
    - Zone → DNS → Edit
    - Zone → Cache Purge → Purge
    - Zone → Logs → Read
-5. Zone Resources: Include → Specific zone → starbucks.com
+5. Zone Resources: Include → Specific zone → ranequ.com
 6. Click **Continue to summary** → **Create Token**
 7. Copy the token immediately (shown only once!)
 
@@ -104,7 +104,7 @@ Secrets store sensitive values that workflows need.
    az role assignment create \
      --assignee <SERVICE-PRINCIPAL-CLIENT-ID> \
      --role "Storage Blob Data Contributor" \
-     --scope /subscriptions/<SUBSCRIPTION-ID>/resourceGroups/terraform-state-rg/providers/Microsoft.Storage/storageAccounts/starbuckstfstate
+     --scope /subscriptions/<SUBSCRIPTION-ID>/resourceGroups/terraform-state-rg/providers/Microsoft.Storage/storageAccounts/ranequtfstate
    ```
 
 5. **Add the JSON to GitHub Secrets as `AZURE_CREDENTIALS`**
@@ -407,7 +407,7 @@ main branch (protected)
 **Fix:**
 ```powershell
 # Test AWS credentials locally
-aws s3 ls s3://starbucks-terraform-state
+aws s3 ls s3://ranequ-terraform-state
 
 # Verify DynamoDB table
 aws dynamodb describe-table --table-name terraform-state-lock

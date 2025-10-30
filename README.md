@@ -1,13 +1,13 @@
 # Cloudflare CDN Infrastructure - Terraform
 
-This repository manages Cloudflare CDN infrastructure for **starbucks.com** across three environments using Terraform and GitHub Actions.
+This repository manages Cloudflare CDN infrastructure for **ranequ.com** across three environments using Terraform and GitHub Actions.
 
 ## 📋 Overview
 
 **Environments:**
-- `test.cdn.starbucks.com` - Test environment
-- `cert.cdn.starbucks.com` - Certification environment  
-- `prod.cdn.starbucks.com` - Production environment
+- `test.cdn.ranequ.com` - Test environment
+- `cert.cdn.ranequ.com` - Certification environment  
+- `prod.cdn.ranequ.com` - Production environment
 
 **Features:**
 - ✅ Cloudflare DNS management
@@ -88,7 +88,7 @@ Terraform needs a place to store its "state file" - a file that tracks what infr
 2. **Create a Storage Account:**
    ```bash
    az storage account create \
-     --name starbuckstfstate \
+     --name ranequfstate \
      --resource-group terraform-state-rg \
      --location eastus \
      --sku Standard_LRS \
@@ -101,14 +101,14 @@ Terraform needs a place to store its "state file" - a file that tracks what infr
    ```bash
    az storage container create \
      --name tfstate \
-     --account-name starbuckstfstate \
+     --account-name ranequtfstate \
      --auth-mode login
    ```
 
 4. **Enable versioning (for state recovery):**
    ```bash
    az storage account blob-service-properties update \
-     --account-name starbuckstfstate \
+     --account-name ranequtfstate \
      --resource-group terraform-state-rg \
      --enable-versioning true
    ```
@@ -117,7 +117,7 @@ Terraform needs a place to store its "state file" - a file that tracks what infr
 
 1. Go to [Terraform Cloud](https://app.terraform.io/)
 2. Create an organization
-3. Create workspaces: `starbucks-cdn-test`, `starbucks-cdn-cert`, `starbucks-cdn-prod`
+3. Create workspaces: `ranequ-cdn-test`, `ranequ-cdn-cert`, `ranequ-cdn-prod`
 4. In each environment's `main.tf`, uncomment the `cloud` block and comment out the `azurerm` backend
 
 ---
@@ -126,7 +126,7 @@ Terraform needs a place to store its "state file" - a file that tracks what infr
 
 1. **Get your Zone ID:**
    - Log in to [Cloudflare Dashboard](https://dash.cloudflare.com/)
-   - Select your domain (starbucks.com)
+   - Select your domain (ranequ.com)
    - Copy the **Zone ID** from the right sidebar
 
 2. **Create an API Token:**
@@ -137,7 +137,7 @@ Terraform needs a place to store its "state file" - a file that tracks what infr
      - Zone → DNS → Edit
      - Zone → Cache Purge → Purge
      - Zone → Logs → Read
-   - Include your zone: `starbucks.com`
+   - Include your zone: `ranequ.com`
    - Copy the token (you'll only see it once!)
 
 ---
@@ -292,7 +292,7 @@ Before using GitHub Actions, test locally:
 
 For each environment, Terraform creates:
 
-1. **DNS Record** - A CNAME record for the subdomain (e.g., `test.cdn.starbucks.com`)
+1. **DNS Record** - A CNAME record for the subdomain (e.g., `test.cdn.ranequ.com`)
    - Proxied through Cloudflare (orange cloud ☁️)
 
 2. **Page Rules** - Two caching rules:

@@ -1,7 +1,7 @@
 # ============================================================
 # TEST Environment Configuration
 # ============================================================
-# This file configures the TEST environment for test.cdn.starbucks.com
+# This file configures the TEST environment for test.cdn.ranequ.com
 
 # ------------------------------------------------------------
 # Terraform Settings
@@ -22,7 +22,7 @@ terraform {
   # cloud {
   #   organization = "your-organization-name"
   #   workspaces {
-  #     name = "starbucks-cdn-test"
+  #     name = "ranequ-cdn-test"
   #   }
   # }
 
@@ -30,7 +30,7 @@ terraform {
   # Stores state file in Azure Blob Storage
   backend "azurerm" {
     resource_group_name  = "terraform-state-rg"           # Azure Resource Group name
-    storage_account_name = "starbuckstfstate"             # Storage Account name (must be globally unique)
+    storage_account_name = "ranequtfstate"             # Storage Account name (must be globally unique)
     container_name       = "tfstate"                      # Blob container name
     key                  = "cloudflare-cdn/test/terraform.tfstate"
     use_azuread_auth     = true                           # Use Azure AD authentication
@@ -39,7 +39,7 @@ terraform {
   # Option 3: AWS S3 Backend
   # Uncomment if using AWS instead of Azure
   # backend "s3" {
-  #   bucket         = "starbucks-terraform-state"
+  #   bucket         = "ranequ-terraform-state"
   #   key            = "cloudflare-cdn/test/terraform.tfstate"
   #   region         = "us-east-1"
   #   encrypt        = true
@@ -67,7 +67,7 @@ provider "cloudflare" {
 # ------------------------------------------------------------
 locals {
   environment = "test"
-  domain      = "starbucks.com"
+  domain      = "ranequ.com"
   subdomain   = "test.cdn.${local.domain}"
   
   # Common tags for all resources

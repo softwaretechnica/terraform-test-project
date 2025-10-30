@@ -1,7 +1,7 @@
 # ============================================================
 # PRODUCTION Environment Configuration
 # ============================================================
-# This file configures the PRODUCTION environment for prod.cdn.starbucks.com
+# This file configures the PRODUCTION environment for prod.cdn.ranequ.com
 
 terraform {
   required_version = ">= 1.0"
@@ -16,7 +16,7 @@ terraform {
   # Backend configuration - separate state file for production
   backend "azurerm" {
     resource_group_name  = "terraform-state-rg"
-    storage_account_name = "starbuckstfstate"
+    storage_account_name = "ranequtfstate"
     container_name       = "tfstate"
     key                  = "cloudflare-cdn/prod/terraform.tfstate"
     use_azuread_auth     = true
@@ -32,7 +32,7 @@ provider "cloudflare" {
 # ------------------------------------------------------------
 locals {
   environment = "prod"
-  domain      = "starbucks.com"
+  domain      = "ranequ.com"
   subdomain   = "prod.cdn.${local.domain}"
   
   common_tags = {

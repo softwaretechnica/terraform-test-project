@@ -6,7 +6,7 @@
 # ------------------------------------------------------------
 # DNS Record
 # ------------------------------------------------------------
-# Creates the DNS record for the subdomain (e.g., test.cdn.starbucks.com)
+# Creates the DNS record for the subdomain (e.g., test.cdn.ranequ.com)
 # This points to your origin server
 
 resource "cloudflare_record" "cdn_subdomain" {

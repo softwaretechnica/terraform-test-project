@@ -1,7 +1,7 @@
 # ============================================================
 # CERT Environment Configuration
 # ============================================================
-# This file configures the CERT environment for cert.cdn.starbucks.com
+# This file configures the CERT environment for cert.cdn.ranequ.com
 
 terraform {
   required_version = ">= 1.0"
@@ -16,7 +16,7 @@ terraform {
   # Backend configuration - separate state file for cert environment
   backend "azurerm" {
     resource_group_name  = "terraform-state-rg"
-    storage_account_name = "starbuckstfstate"
+    storage_account_name = "sranequtfstate"
     container_name       = "tfstate"
     key                  = "cloudflare-cdn/cert/terraform.tfstate"
     use_azuread_auth     = true
@@ -32,7 +32,7 @@ provider "cloudflare" {
 # ------------------------------------------------------------
 locals {
   environment = "cert"
-  domain      = "starbucks.com"
+  domain      = "ranequ.com"
   subdomain   = "cert.cdn.${local.domain}"
   
   common_tags = {

@@ -13,12 +13,12 @@ variable "environment" {
 }
 
 variable "domain" {
-  description = "Base domain name (e.g., starbucks.com)"
+  description = "Base domain name (e.g., ranequ.com)"
   type        = string
 }
 
 variable "subdomain" {
-  description = "Full subdomain including environment (e.g., test.cdn.starbucks.com)"
+  description = "Full subdomain including environment (e.g., test.cdn.ranequ.com)"
   type        = string
 }
 

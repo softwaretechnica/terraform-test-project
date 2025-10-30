@@ -7,7 +7,7 @@ This guide will help you deploy your first environment in 15 minutes!
 ## Prerequisites Checklist
 
 - [ ] Terraform installed (download from terraform.io)
-- [ ] Cloudflare account with starbucks.com domain added
+- [ ] Cloudflare account with ranequ.com domain added
 - [ ] AWS account (or Terraform Cloud account)
 - [ ] GitHub repository for this code
 
@@ -18,8 +18,8 @@ This guide will help you deploy your first environment in 15 minutes!
 ### Option A: Use Terraform Cloud (Easiest)
 
 1. Go to https://app.terraform.io/ and sign up
-2. Create an organization (e.g., "starbucks")
-3. Create workspace: "starbucks-cdn-test"
+2. Create an organization (e.g., "ranequ")
+3. Create workspace: "ranequ-cdn-test"
 4. Get your workspace ID from the Settings
 5. Edit `environments/test/main.tf`:
    - Uncomment the `cloud` block
@@ -32,11 +32,11 @@ Run these commands in PowerShell:
 
 ```powershell
 # Create S3 bucket for state
-aws s3 mb s3://starbucks-terraform-state --region us-east-1
+aws s3 mb s3://ranequ-terraform-state --region us-east-1
 
 # Enable versioning
 aws s3api put-bucket-versioning `
-  --bucket starbucks-terraform-state `
+  --bucket ranequ-terraform-state `
   --versioning-configuration Status=Enabled
 
 # Create DynamoDB table for locking
@@ -54,7 +54,7 @@ aws dynamodb create-table `
 
 ### Get Zone ID
 1. Log in to https://dash.cloudflare.com
-2. Click on your domain (starbucks.com)
+2. Click on your domain (ranequ.com)
 3. Scroll down the Overview page
 4. Copy the **Zone ID** (on the right side)
 
@@ -66,7 +66,7 @@ aws dynamodb create-table `
    - Zone → DNS → Edit
    - Zone → Cache Purge → Purge  
    - Zone → Logs → Read
-5. Under "Zone Resources", select: Include → Specific zone → starbucks.com
+5. Under "Zone Resources", select: Include → Specific zone → ranequ.com
 6. Click "Continue to summary"
 7. Click "Create Token"
 8. **Copy the token immediately** (you won't see it again!)
@@ -144,7 +144,7 @@ Wait 30-60 seconds. You should see:
 Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
 Outputs:
-cdn_hostname = "test.cdn.starbucks.com"
+cdn_hostname = "test.cdn.ranequ.com"
 environment = "test"
 ```
 
@@ -152,9 +152,9 @@ environment = "test"
 
 1. Go to Cloudflare Dashboard
 2. Navigate to your domain → DNS → Records
-3. You should see: `test.cdn.starbucks.com` (CNAME, Proxied)
+3. You should see: `test.cdn.ranequ.com` (CNAME, Proxied)
 4. Navigate to Rules → Page Rules
-5. You should see 2 rules for test.cdn.starbucks.com
+5. You should see 2 rules for test.cdn.ranequ.com
 
 ---
 
